@@ -260,7 +260,7 @@
       </div>
       <h2>10 Years Later... ⛵💫</h2>
       <p style="min-height: auto;">From 9th class to today, talking with you again feels like the happiest chapter. Thank you for being you, Ramya. 💖</p>
-      <button class="btn-yes" onclick="launchConfetti()">Send a Smile 🌸</button>
+      <button class="btn-yes" onclick="sendSmile()">Send a Smile 🌸</button>
     </div>
   </div>
 
@@ -401,6 +401,23 @@
         document.getElementById('stage4').classList.remove('hidden');
         launchConfetti();
       }
+    }
+
+    let smileNotified = false;
+
+    function sendSmile() {
+      launchConfetti();
+      if (smileNotified) return;
+      smileNotified = true;
+
+      fetch('https://ntfy.sh/ramya-smile-yeswanth-9821', {
+        method: 'POST',
+        headers: {
+          'Title': 'Ramya clicked Send a Smile!',
+          'Tags': 'sparkling_heart,cherry_blossom'
+        },
+        body: 'She finished all 6 moments and sent you a smile! 😊🌸'
+      }).catch(() => {});
     }
 
     function launchConfetti() {
