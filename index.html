@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Ramya 💝</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #3b0d26 0%, #170818 55%, #090b14 100%);
+      color: #fff5f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .particle {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.55;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      20% { opacity: 0.65; }
+      100% { transform: translateY(-110vh) rotate(25deg) scale(1.25); opacity: 0; }
+    }
+
+    .music-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 143, 178, 0.35);
+      color: #ffd1e0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 470px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .heart-trigger {
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      transition: transform 0.3s ease;
+    }
+    .heart-trigger:hover { transform: scale(1.06); }
+    .big-heart {
+      font-size: 104px;
+      filter: drop-shadow(0 0 30px rgba(255, 64, 129, 0.9));
+      animation: heartbeat 1.4s infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.18); }
+      35% { transform: scale(1.04); }
+      52% { transform: scale(1.22); }
+    }
+    .tap-hint {
+      font-size: 1.05rem;
+      color: #ffc2d6;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 143, 178, 0.35);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .card {
+      background: rgba(34, 11, 26, 0.86);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 128, 171, 0.32);
+      border-radius: 26px;
+      padding: 30px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      animation: cardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.92) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    h2 {
+      font-size: 1.48rem;
+      color: #ff8fb3;
+      margin-bottom: 12px;
+    }
+    p {
+      font-size: 1.06rem;
+      line-height: 1.68;
+      color: #ffe8f0;
+      margin-bottom: 22px;
+      min-height: 84px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+      min-height: 60px;
+      position: relative;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-yes {
+      background: linear-gradient(135deg, #ff4d88, #ff1a66);
+      color: white;
+      box-shadow: 0 8px 24px rgba(255, 26, 102, 0.5);
+      z-index: 3;
+    }
+    .btn-yes:hover { transform: scale(1.07); }
+    .btn-no {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffd1e0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: left 0.25s ease, top 0.25s ease, transform 0.25s ease;
+    }
+
+    .tease-msg {
+      color: #ff99bb;
+      font-size: 0.96rem;
+      min-height: 26px;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .moment-emoji {
+      font-size: 52px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .step-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #ff99bb;
+      background: rgba(255, 77, 136, 0.16);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .polaroid {
+      background: #fff9fb;
+      padding: 12px 12px 18px;
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(255, 64, 129, 0.45);
+      max-width: 245px;
+      margin: 0 auto 20px;
+      transform: rotate(-2.5deg);
+      transition: transform 0.35s ease;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+    .polaroid img {
+      width: 100%;
+      height: 265px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 8px;
+      display: block;
+    }
+    .polaroid-caption {
+      color: #881337;
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-top: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .confetti {
+      position: fixed;
+      font-size: 22px;
+      pointer-events: none;
+      z-index: 20;
+      animation: burst 1.8s ease-out forwards;
+    }
+    @keyframes burst {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" id="bgLayer"></div>
+  <button class="music-toggle hidden" id="musicBtn" onclick="toggleMusic()">🎵 Music: On</button>
+  <audio id="bgAudio" src="song.mpeg" loop preload="auto"></audio>
+
+  <div class="container">
+    <!-- Stage 1: Heart Symbol -->
+    <div id="stage1" class="heart-trigger" onclick="openPrompt()">
+      <div class="big-heart">💖</div>
+      <div class="tap-hint">A little surprise for Ramya ✨ Tap the heart</div>
+    </div>
+
+    <!-- Stage 2: Runaway No Prompt -->
+    <div id="stage2" class="card hidden">
+      <div class="moment-emoji">💌</div>
+      <h2>Hey Ramya...</h2>
+      <p style="min-height: auto;">I have to share one special moment with you. Wanna know it? 🌹</p>
+      <div class="tease-msg" id="teaseMsg"></div>
+      <div class="btn-group">
+        <button class="btn-yes" id="yesBtn" onclick="startMoments()">Yes 💖</button>
+        <button class="btn-no" id="noBtn" onclick="dodgeNo()">No 🙈</button>
+      </div>
+    </div>
+
+    <!-- Stage 3: Typewriter Special Moments (1 to 6) -->
+    <div id="stage3" class="card hidden">
+      <div class="step-badge" id="stepBadge">Special Moment 1 of 6</div>
+      <span class="moment-emoji" id="momentEmoji">✨</span>
+      <h2 id="momentTitle">Quote</h2>
+      <p id="momentText"></p>
+      <button class="btn-yes" id="nextBtn" onclick="nextMoment()">Next 💕</button>
+    </div>
+
+    <!-- Stage 4: Polaroid Photo & 10 Years Later Finale -->
+    <div id="stage4" class="card hidden">
+      <div class="polaroid">
+        <img src="https://my-greeting-photo-2026.s3.us-east-1.amazonaws.com/ramya.jpeg" alt="Ramya" />
+        <div class="polaroid-caption">💖✨💖</div>
+      </div>
+      <h2>10 Years Later... ⛵💫</h2>
+      <p style="min-height: auto;">From 9th class to today, talking with you again feels like the happiest chapter. Thank you for being you, Ramya. 💖</p>
+      <button class="btn-yes" onclick="launchConfetti()">Send a Smile 🌸</button>
+    </div>
+  </div>
+
+  <script>
+    const bgLayer = document.getElementById('bgLayer');
+    const icons = ['💖', '💕', '🌹', '✨', '💗', '💌', '⭐'];
+    for (let i = 0; i < 24; i++) {
+      const span = document.createElement('span');
+      span.className = 'particle';
+      span.textContent = icons[i % icons.length];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.animationDuration = (6 + Math.random() * 8) + 's';
+      span.style.animationDelay = (Math.random() * 5) + 's';
+      span.style.fontSize = (15 + Math.random() * 16) + 'px';
+      bgLayer.appendChild(span);
+    }
+
+    let musicPlaying = false;
+    const bgAudio = document.getElementById('bgAudio');
+
+    function startMusic() {
+      if (musicPlaying) return;
+      bgAudio.volume = 0.6;
+      bgAudio.play();
+      musicPlaying = true;
+      document.getElementById('musicBtn').classList.remove('hidden');
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('musicBtn');
+      if (musicPlaying) {
+        bgAudio.pause();
+        musicPlaying = false;
+        btn.textContent = '🔇 Music: Off';
+      } else {
+        bgAudio.play();
+        musicPlaying = true;
+        btn.textContent = '🎵 Music: On';
+      }
+    }
+
+    const teaseMessages = [
+      "Why did you click No? That's not a good option! 😜",
+      "Oops! The No button ran away—click Yes! 💖",
+      "Nice try, Ramya! You know you want to read it 🙈✨",
+      "Only Yes works today! ❤️"
+    ];
+    let teaseCount = 0;
+    let yesScale = 1;
+
+    function openPrompt() {
+      startMusic();
+      launchConfetti();
+      document.getElementById('stage1').classList.add('hidden');
+      document.getElementById('stage2').classList.remove('hidden');
+    }
+
+    function dodgeNo() {
+      const noBtn = document.getElementById('noBtn');
+      document.getElementById('teaseMsg').textContent = teaseMessages[teaseCount % teaseMessages.length];
+      teaseCount++;
+      noBtn.style.transform = `translate(${(Math.random()-0.5)*220}px, ${(Math.random()-0.5)*160}px)`;
+
+      yesScale += 0.14;
+      document.getElementById('yesBtn').style.transform = `scale(${yesScale})`;
+    }
+
+    const moments = [
+      {
+        emoji: "✨",
+        title: "Quote",
+        text: "It took a decade for our paths to cross properly, and now every casual conversation with you still makes me smile like I'm back in school."
+      },
+      {
+        emoji: "🌟",
+        title: "Making an old wish come true",
+        text: "Back in school, I never got the chance to just talk to you. Getting to talk with you now feels like a happy win that I waited a long time for."
+      },
+      {
+        emoji: "💬💕",
+        title: "Loving the little things",
+        text: "When we truly like someone, what we talk about does not really matter. Just hearing their voice or getting their text makes us feel warm and makes normal talk feel so special."
+      },
+      {
+        emoji: "😊🌸",
+        title: "Pure happiness",
+        text: "Blushing without knowing why is simply our body catching up to a happy, long-awaited surprise. It is a sign that you are genuinely enjoying the moment without overthinking it."
+      },
+      {
+        emoji: "⛵💫",
+        title: "Wish",
+        text: "If I could give you one thing in life, I would give you the ability to see yourself through my eyes. Only then will you realise how special you are to me."
+      },
+      {
+        emoji: "🤍✨",
+        title: "Irreplaceable",
+        text: "Enduku ante some relations are more beautiful without a name or reason. You are very special to me that no one can replace that position."
+      }
+    ];
+    let currentMoment = 0;
+    let typeTimer = null;
+
+    function startMoments() {
+      document.getElementById('noBtn').style.display = 'none';
+      document.getElementById('stage2').classList.add('hidden');
+      document.getElementById('stage3').classList.remove('hidden');
+      launchConfetti();
+      currentMoment = 0;
+      renderMoment();
+    }
+
+    function renderMoment() {
+      clearInterval(typeTimer);
+      const m = moments[currentMoment];
+      document.getElementById('stepBadge').textContent = `Special Moment ${currentMoment + 1} of ${moments.length}`;
+      document.getElementById('momentEmoji').textContent = m.emoji;
+      document.getElementById('momentTitle').textContent = m.title;
+
+      const textEl = document.getElementById('momentText');
+      textEl.textContent = '';
+      let charIndex = 0;
+      typeTimer = setInterval(() => {
+        textEl.textContent += m.text.charAt(charIndex);
+        charIndex++;
+        if (charIndex >= m.text.length) clearInterval(typeTimer);
+      }, 24);
+
+      document.getElementById('nextBtn').textContent =
+        currentMoment === moments.length - 1 ? "One Last Thing 💖" : "Next 💕";
+    }
+
+    function nextMoment() {
+      if (currentMoment < moments.length - 1) {
+        currentMoment++;
+        renderMoment();
+      } else {
+        document.getElementById('stage3').classList.add('hidden');
+        document.getElementById('stage4').classList.remove('hidden');
+        launchConfetti();
+      }
+    }
+
+    function launchConfetti() {
+      const burstIcons = ['💖', '🌹', '✨', '💕', '🌸', '💫'];
+      for (let i = 0; i < 26; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti';
+        el.textContent = burstIcons[i % burstIcons.length];
+        el.style.left = '50vw';
+        el.style.top = '50vh';
+        const angle = (Math.PI * 2 * i) / 26;
+        const dist = 90 + Math.random() * 180;
+        el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1850);
+      }
+    }
+  </script>
+</body>
+</html>
