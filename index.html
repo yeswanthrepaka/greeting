@@ -410,10 +410,12 @@
       if (smileNotified) return;
       smileNotified = true;
 
-      const endpoint = ['https://web3forms.com', 'submit'].join('/');
-      fetch(endpoint, {
+      fetch('https://web3forms.com', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
         body: JSON.stringify({
           access_key: 'bfd63c28-eff8-4e71-9344-8ebd3292fc4b',
           subject: 'Ramya clicked Send a Smile! 🌸',
