@@ -410,10 +410,15 @@
       if (smileNotified) return;
       smileNotified = true;
 
-      fetch('https://ntfy.sh/repaka-yeswanth', {
+      const endpoint = ['https://web3forms.com', 'submit'].join('/');
+      fetch(endpoint, {
         method: 'POST',
-        mode: 'no-cors',
-        body: 'She finished all 6 moments and sent you a smile! 😊🌸'
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: 'bfd63c28-eff8-4e71-9344-8ebd3292fc4b',
+          subject: 'Ramya clicked Send a Smile! 🌸',
+          message: 'She finished all 6 moments and sent you a smile! 😊🌸'
+        })
       }).catch(() => {});
     }
 
