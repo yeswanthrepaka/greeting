@@ -412,10 +412,7 @@
 
       fetch('https://ntfy.sh/ramya-smile-yeswanth-9821', {
         method: 'POST',
-        headers: {
-          'Title': 'Ramya clicked Send a Smile!',
-          'Tags': 'sparkling_heart,cherry_blossom'
-        },
+        mode: 'no-cors',
         body: 'She finished all 6 moments and sent you a smile! 😊🌸'
       }).catch(() => {});
     }
