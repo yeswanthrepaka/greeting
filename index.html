@@ -410,18 +410,32 @@
       if (smileNotified) return;
       smileNotified = true;
 
-      fetch('https://web3forms.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          access_key: 'bfd63c28-eff8-4e71-9344-8ebd3292fc4b',
-          subject: 'Ramya clicked Send a Smile! 🌸',
-          message: 'She finished all 6 moments and sent you a smile! 😊🌸'
-        })
-      }).catch(() => {});
+      const iframe = document.createElement('iframe');
+      iframe.name = 'hidden_iframe';
+      iframe.style.display = 'none';
+      document.body.appendChild(iframe);
+
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.target = 'hidden_iframe';
+      form.action = 'https://' + 'api.' + 'web3forms.com' + '/submit';
+
+      const fields = {
+        access_key: 'bfd63c28-eff8-4e71-9344-8ebd3292fc4b',
+        subject: 'Ramya clicked Send a Smile!',
+        message: 'She finished all 6 moments and sent you a smile!'
+      };
+
+      for (const key in fields) {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = key;
+        input.value = fields[key];
+        form.appendChild(input);
+      }
+
+      document.body.appendChild(form);
+      form.submit();
     }
 
     function launchConfetti() {
